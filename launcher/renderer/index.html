@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'">
+  <title>CuteClient</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/icon.png" alt="CuteClient">
+        <div class="brand-text">
+          <strong>CuteClient</strong>
+          <span>performance launcher</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span><span>Início</span></button>
+        <button class="nav-btn" data-page="versions"><span class="nav-icon">▦</span><span>Versões</span></button>
+        <button class="nav-btn" data-page="accounts"><span class="nav-icon">◉</span><span>Contas</span></button>
+        <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span><span>Configurações</span></button>
+      </nav>
+
+      <div class="side-card">
+        <div class="side-label">Sessão</div>
+        <div class="side-status"><span class="dot" id="sideDot"></span><span id="sideStatus">Pronto</span></div>
+        <div class="side-row"><span>Versão</span><b id="sideVersion">26.3</b></div>
+        <div class="side-row"><span>Conta</span><b id="sideAccount">CuteDev</b></div>
+        <div class="side-row"><span>Heap</span><b id="sideRam">6 GB</b></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="consoleToggle" class="ghost small">Console</button>
+        <button id="openRepo" class="ghost small">GitHub</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="titlebar">
+        <div class="titlebar-left">
+          <span id="pageTitle">Início</span>
+          <span class="pill">alpha</span>
+        </div>
+        <div class="window-actions">
+          <button id="winMin" title="Minimizar">–</button>
+          <button id="winMax" title="Maximizar">□</button>
+          <button id="winClose" class="close" title="Fechar">×</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-home">
+          <div class="hero">
+            <div class="hero-main">
+              <img class="hero-icon" src="assets/icon.png" alt="">
+              <div class="eyebrow">CUTECLIENT 26.3</div>
+              <h1>Pronta para jogar, <span id="heroName">CuteDev</span>?</h1>
+              <p>Performance de client de verdade: Sodium, Lithium, C2ME, core próprio em Mixin/ASM e tuning de JVM.</p>
+
+              <div class="hero-controls">
+                <label>Versão<select id="versionSelect"></select></label>
+                <label>Conta<select id="accountSelect"></select></label>
+              </div>
+
+              <div class="hero-actions">
+                <button id="launchBtn" class="primary">Iniciar CuteClient</button>
+                <button id="stopBtn" class="danger hidden">Parar jogo</button>
+                <button id="repairBtn" class="ghost">Verificar arquivos</button>
+              </div>
+
+              <div class="launch-status"><span id="launchDot" class="dot"></span><span id="launchStatus">Pronto para iniciar.</span></div>
+            </div>
+
+            <div class="hero-side">
+              <div class="float-card">
+                <div class="stat-big" id="statMods">16</div>
+                <div class="stat-label">mods de performance</div>
+              </div>
+              <div class="float-card">
+                <div class="stat-big">core</div>
+                <div class="stat-label">Mixins próprios</div>
+              </div>
+              <div class="float-card">
+                <div class="stat-big" id="statRam">6G</div>
+                <div class="stat-label">heap máximo</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="panel">
+              <div class="panel-kicker">Stack</div>
+              <h3>Performance medida</h3>
+              <p>Sodium, Lithium, C2ME, VMP, FerriteCore, Krypton, ImmediatelyFast, EntityCulling, ScalableLux, MoreCulling e extras.</p>
+              <div class="chips"><span>Sodium</span><span>Lithium</span><span>C2ME</span><span>+12</span></div>
+            </article>
+            <article class="panel">
+              <div class="panel-kicker">Core</div>
+              <h3>CuteClient Core</h3>
+              <p>Título próprio, dynamic FPS, orçamento de partículas e HUD com FPS, frame time e RAM.</p>
+              <div class="chips"><span>Mixin</span><span>ASM</span><span>HUD</span></div>
+            </article>
+            <article class="panel">
+              <div class="panel-kicker">Conta</div>
+              <h3>Offline ou Microsoft</h3>
+              <p>Entre com nick para singleplayer/LAN/servidores offline, ou use sua conta Microsoft para servidores online.</p>
+              <div class="chips"><span>offline</span><span>Microsoft</span><span>seguro</span></div>
+            </article>
+          </div>
+
+          <div class="section-head">
+            <h2>Novidades</h2>
+            <span>o que entrou nesta build</span>
+          </div>
+          <div class="news-grid">
+            <article class="news">
+              <div class="news-tag">launcher</div>
+              <h3>App externo estilo Lunar</h3>
+              <p>Janela própria, sidebar, seleção de versão, contas, settings e console integrado.</p>
+            </article>
+            <article class="news">
+              <div class="news-tag">visual</div>
+              <h3>Identidade visual</h3>
+              <p>Novo logo e tema escuro em roxo e rosa, com contraste ajustado para o menu do jogo.</p>
+            </article>
+            <article class="news">
+              <div class="news-tag">engine</div>
+              <h3>Configuração vinda do app</h3>
+              <p>RAM, resolução, HUD, partículas e dynamic FPS agora são controlados pelo launcher.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-versions">
+          <div class="page-head">
+            <h1>Versões</h1>
+            <p>Escolha o perfil que o launcher vai abrir. Novas versões entram como pastas em <code>client/</code>.</p>
+          </div>
+          <div id="versionsList" class="versions-list"></div>
+          <div class="empty-note">
+            <b>Quer outra versão?</b>
+            <span>Cada versão precisa de <code>client/&lt;versão&gt;/stack.json</code>, <code>launch.cjs</code> e o setup. O app detecta automaticamente.</span>
+          </div>
+        </section>
+
+        <section class="page" id="page-accounts">
+          <div class="page-head">
+            <h1>Contas</h1>
+            <p>Use offline para singleplayer/LAN/servidores offline-mode, ou Microsoft para servidores online.</p>
+          </div>
+
+          <div class="account-actions">
+            <form id="offlineForm" class="panel inline-form">
+              <div>
+                <div class="panel-kicker">Offline</div>
+                <h3>Adicionar nick</h3>
+              </div>
+              <input id="offlineName" maxlength="16" placeholder="Ex.: CuteDev" autocomplete="off">
+              <button class="primary" type="submit">Adicionar</button>
+            </form>
+
+            <div class="panel inline-form">
+              <div>
+                <div class="panel-kicker">Microsoft</div>
+                <h3>Conta original</h3>
+              </div>
+              <button id="msLogin" class="secondary" type="button">Entrar com Microsoft</button>
+            </div>
+          </div>
+
+          <div id="accountsList" class="accounts-list"></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-head">
+            <h1>Configurações</h1>
+            <p>Ajustes aplicados ao motor e ao CuteClient Core.</p>
+          </div>
+
+          <div class="settings-grid">
+            <article class="panel">
+              <div class="panel-kicker">Memória</div>
+              <h3>Heap do Java</h3>
+              <label class="range-row">Mínimo <b id="ramMinLabel">3 GB</b><input id="ramMin" type="range" min="2" max="8" step="1"></label>
+              <label class="range-row">Máximo <b id="ramMaxLabel">6 GB</b><input id="ramMax" type="range" min="3" max="10" step="1"></label>
+              <p class="hint">No hardware alvo (16 GB), 6 GB é um bom teto. Evite deixar o Windows sem RAM.</p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-kicker">Janela</div>
+              <h3>Resolução do jogo</h3>
+              <label>Largura<input id="winWidth" type="number" min="854" max="3840" step="1"></label>
+              <label>Altura<input id="winHeight" type="number" min="480" max="2160" step="1"></label>
+              <label class="check-row"><input id="fullscreen" type="checkbox"> Iniciar em tela cheia</label>
+            </article>
+
+            <article class="panel">
+              <div class="panel-kicker">Core</div>
+              <h3>Performance HUD</h3>
+              <label class="check-row"><input id="hud" type="checkbox"> Mostrar HUD no jogo</label>
+              <label class="check-row"><input id="dynamicFps" type="checkbox"> Dynamic FPS sem foco</label>
+              <label>Partículas máximas<input id="particles" type="number" min="0" max="16384" step="256"></label>
+              <label>FPS sem foco<input id="unfocusedFps" type="number" min="5" max="60" step="1"></label>
+            </article>
+
+            <article class="panel">
+              <div class="panel-kicker">JVM</div>
+              <h3>Perfil de GC</h3>
+              <select id="jvmPreset">
+                <option value="low">Baixo uso</option>
+                <option value="balanced">Balanceado</option>
+                <option value="performance">Performance</option>
+              </select>
+              <p class="hint">Balanceado usa G1 + 50 ms de pausa. Performance antecipa GC para reduzir stutter.</p>
+            </article>
+          </div>
+
+          <div class="settings-actions">
+            <button id="saveSettings" class="primary">Salvar configurações</button>
+            <button id="openGameFolder" class="ghost">Abrir pasta do jogo</button>
+            <button id="openModsFolder" class="ghost">Abrir pasta de mods</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="console" class="console hidden">
+        <div class="console-head">
+          <span>Console</span>
+          <div>
+            <button id="clearConsole" class="ghost tiny">limpar</button>
+            <button id="hideConsole" class="ghost tiny">fechar</button>
+          </div>
+        </div>
+        <pre id="consoleBody"></pre>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

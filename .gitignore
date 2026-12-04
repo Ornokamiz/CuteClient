@@ -1,0 +1,32 @@
+# Mojang / artefatos baixados
+cache/
+analysis/
+client/*/game/
+client/*/mods/
+tools/*.jar
+tools/vineflower/
+tools/fabric-installer.jar
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Runtime
+logs/
+screenshots/
+crash-reports/
+*.log
+client/*/auth-cache.json
+client/**/build/
+client/26.3/patched/
+
+# Launcher (Electron)
+launcher/data/
+launcher/dist/
+launcher/release/
+launcher/out/
+/CuteClient.exe
+
+# Sistema
+Thumbs.db
+.DS_Store

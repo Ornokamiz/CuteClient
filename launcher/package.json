@@ -1,0 +1,46 @@
+{
+  "name": "cuteclient-launcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CuteClient - launcher de performance (FPS) para Minecraft Fabric 26.3",
+  "author": "CuteClient contributors",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable",
+    "build:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.cuteclient.launcher",
+    "productName": "CuteClient",
+    "copyright": "CuteClient contributors",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "backend/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "CuteClient-${version}-portable.exe"
+    }
+  }
+}

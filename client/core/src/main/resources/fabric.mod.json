@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "cuteclient-core",
+  "version": "0.2.0",
+  "name": "CuteClient Core",
+  "description": "CuteClient's own Mixin/ASM core: branding, dynamic FPS, particle budget and performance HUD.",
+  "authors": ["CuteClient contributors"],
+  "license": "MIT",
+  "icon": "assets/cuteclient-core/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.cuteclient.core.CuteClientCore"]
+  },
+  "mixins": ["cuteclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3"
+  }
+}

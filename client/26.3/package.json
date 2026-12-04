@@ -1,0 +1,20 @@
+{
+  "name": "cuteclient-26.3",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CuteClient - Fabric 26.3 performance client",
+  "type": "module",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "launch": "node launch.cjs --offline CuteDev",
+    "launch:offline": "node launch.cjs --offline CuteDev",
+    "launch:microsoft": "node launch.cjs --microsoft",
+    "build:core": "node ../../tools/build-core.mjs",
+    "patch": "node ../../tools/patch-client.mjs",
+    "assets": "node ../../tools/repair-assets.mjs"
+  },
+  "dependencies": {
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5"
+  }
+}
